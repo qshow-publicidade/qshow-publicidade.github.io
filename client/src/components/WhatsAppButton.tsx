@@ -4,9 +4,12 @@ import { useState } from 'react';
 export default function WhatsAppButton() {
   const [isHovered, setIsHovered] = useState(false);
 
-  const whatsappNumber = '5561994020146';
-  const message = 'Ola! Gostaria de solicitar um orcamento para a Q\'SHOW.';
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const handleWhatsAppClick = () => {
+    const phoneNumber = '5561994020146';
+    const message = 'Ola! Gostaria de solicitar um orcamento para a Q\'SHOW.';
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   return (
     <div className="fixed bottom-8 right-8 z-40">
@@ -19,16 +22,14 @@ export default function WhatsAppButton() {
       )}
 
       {/* Button */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        onClick={handleWhatsAppClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="w-16 h-16 bg-gradient-to-br from-[#25D366] to-[#20BA58] rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-110 group"
+        className="w-16 h-16 bg-gradient-to-br from-[#25D366] to-[#20BA58] rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-110 group relative z-50"
       >
         <MessageCircle className="w-8 h-8 text-white group-hover:scale-110 transition-transform" />
-      </a>
+      </button>
 
       {/* Pulse Animation */}
       <div className="absolute inset-0 w-16 h-16 bg-[#25D366] rounded-full opacity-25 animate-pulse"></div>

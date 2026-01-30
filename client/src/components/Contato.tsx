@@ -1,6 +1,13 @@
 import { Mail, Phone, MapPin, Instagram, Youtube, Globe } from 'lucide-react';
 
 export default function Contato() {
+  const handleWhatsAppClick = () => {
+    const phoneNumber = '5561994020146';
+    const message = 'Ola! Gostaria de solicitar um orcamento para a Q\'SHOW.';
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   return (
     <section id="contato" className="py-20 bg-gradient-to-r from-[#0052CC] via-[#8B00FF] to-[#0052CC] relative overflow-hidden">
       {/* Background Pattern */}
@@ -115,7 +122,7 @@ export default function Contato() {
 
             {/* CTA Button */}
             <button
-              onClick={() => window.location.href = 'https://wa.me/5561994020146'}
+              onClick={handleWhatsAppClick}
               className="w-full bg-[#CCFF00] text-black font-bold py-4 rounded-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               <Phone className="w-5 h-5" />
